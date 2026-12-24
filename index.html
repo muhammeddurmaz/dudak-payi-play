@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#4a0b12">
+<title>Dudak Payı</title>
+<meta name="description" content="Komşunun bardağını altın çizgiye kadar doldur, çay seni yukarı fırlatsın.">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dudak Payı">
+
+<style>
+html,body{margin:0;height:100%;background:#2b070c;overflow:hidden;overscroll-behavior:none}
+#kutu{position:relative;height:100vh;height:100dvh;max-width:calc(100vh*.6);margin:0 auto;overflow:hidden;background:linear-gradient(#4b5f8c,#c98d86,#f3bd83,#ffe0ab)}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none;-webkit-user-select:none;user-select:none}
+#yuk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font:700 18px system-ui,sans-serif;text-align:center;padding:24px;text-shadow:0 1px 6px #3a0a0f;transition:opacity .3s}
+#yol{width:200px;height:10px;border-radius:6px;background:#3a0a0f66;overflow:hidden}#yol i{display:block;height:100%;width:0;background:#ffcf6b;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="kutu"><canvas id="canvas" tabindex="0">Bu tarayıcı oyunu açamıyor.</canvas><div id="yuk"><span id="ne">Yükleniyor</span><div id="yol"><i></i></div></div></div>
+<script src="index.js"></script>
+<script>
+(()=>{
+const AYAR={"mainPack":"index-1.pck","args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-1.pck":7108160,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4},kutu=document.getElementById('kutu'),c=document.getElementById('canvas'),yuk=document.getElementById('yuk'),bar=yuk.querySelector('i'),ne=document.getElementById('ne');
+const boy=()=>{const r=Math.min(devicePixelRatio||1,2);c.width=Math.round(kutu.clientWidth*r);c.height=Math.round(kutu.clientHeight*r)};boy();new ResizeObserver(boy).observe(kutu);
+const olmadi=m=>{yuk.style.opacity=1;yuk.style.display='flex';ne.textContent=m;document.getElementById('yol').style.display='none'};
+const eksik=Engine.getMissingFeatures({threads:false});if(eksik.length){olmadi('Bu tarayıcı 3D oyunları açamıyor.');return}
+new Engine(AYAR).startGame({onProgress:(a,t)=>{if(t>0)bar.style.width=Math.min(100,a/t*100)+'%'}})
+ .then(()=>{yuk.style.opacity=0;setTimeout(()=>yuk.style.display='none',320);c.focus();window.hazir=true},e=>{console.error(e);olmadi('Oyun açılamadı. Sayfayı yenile.')});
+})();
+</script>
+</body>
+</html>
+
